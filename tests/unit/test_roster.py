@@ -70,6 +70,7 @@ class TestLoadBundledAgents:
             "gh",
             "glab",
             "blablador",
+            "hermes",
             "kisski",
             "opencode",
             "openrouter",
@@ -271,6 +272,15 @@ class TestDeserializeProvider:
         assert p.opencode_config.env_var_prefix == "BLABLADOR"
         assert p.opencode_config.config_dir == ".blablador"
 
+    def test_hermes_opencode_config(self) -> None:
+        agents = _load_bundled_agents()
+        p = _agent_provider("hermes", agents["hermes"])
+
+        assert p.opencode_config is not None
+        assert p.opencode_config.display_name == "NousResearch Hermes"
+        assert p.opencode_config.env_var_prefix == "HERMES"
+        assert p.opencode_config.config_dir == ".hermes"
+
     def test_vibe_session_support(self) -> None:
         agents = _load_bundled_agents()
         p = _agent_provider("vibe", agents["vibe"])
@@ -406,6 +416,7 @@ class TestLoadRegistry:
             "copilot",
             "vibe",
             "blablador",
+            "hermes",
             "kisski",
             "opencode",
             "openrouter",
@@ -434,6 +445,7 @@ class TestLoadRegistry:
         reg = load_roster()
         # blablador has no explicit auth section but has opencode config → auto-derived
         assert "blablador" in reg.auth_providers
+        assert "hermes" in reg.auth_providers
         assert "kisski" in reg.auth_providers
 
     def test_mounts_include_auth_dirs(self) -> None:
@@ -489,6 +501,7 @@ class TestLoadRegistry:
         reg = load_roster()
         env = reg.collect_opencode_provider_env()
         assert any(k.startswith("TEROK_OC_BLABLADOR_") for k in env)
+        assert any(k.startswith("TEROK_OC_HERMES_") for k in env)
         assert any(k.startswith("TEROK_OC_KISSKI_") for k in env)
         assert any(k.startswith("TEROK_OC_OPENROUTER_") for k in env)
 

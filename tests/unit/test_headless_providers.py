@@ -57,6 +57,7 @@ class TestAgentProviderRegistry:
             "copilot",
             "vibe",
             "blablador",
+            "hermes",
             "opencode",
             "kisski",
             "openrouter",
